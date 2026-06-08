@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> PENDING_APPROVAL: create / reserve
+  PENDING_APPROVAL --> APPROVING: approve
+  PENDING_APPROVAL --> REJECTED: reject / release
+  PENDING_APPROVAL --> CANCELLED: cancel / release
+  APPROVING --> APPROVED: HCM accepts / debit
+  APPROVING --> HCM_REJECTED: HCM rejects / release
+  APPROVING --> HCM_ERROR: HCM technical error / retain
+  APPROVED --> [*]
+  REJECTED --> [*]
+  CANCELLED --> [*]
+  HCM_REJECTED --> [*]
+  HCM_ERROR --> [*]

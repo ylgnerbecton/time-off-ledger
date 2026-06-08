@@ -1,0 +1,9 @@
+export const MAX_IDENTIFIER_LENGTH = 64;
+export const MAX_REASON_LENGTH = 500;
+export const MAX_BATCH_SIZE = 1000;
+export const MIN_REQUESTED_DAYS = 1;
+export const MAX_REQUESTED_DAYS = 365;
+export const MIN_AVAILABLE_DAYS = 0;
+export const MAX_AVAILABLE_DAYS = 100000;
+export const MIN_DELTA_DAYS = -100000;
+export const MAX_DELTA_DAYS = 100000;

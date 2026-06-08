@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+dist-ssr/
+
+# Test coverage
+coverage/
+
+# SQLite databases
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+backend/data/
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.local
+
+# Tooling
+.claude/
+
+# Assessment brief (kept local, not republished)
+INSTRUCTIONS.md
+PROJECT.md

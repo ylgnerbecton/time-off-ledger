@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor C as Client
+  participant API as Backend
+  participant TR as Write mutex
+  participant DB as SQLite
+  participant HCM as HCM
+
+  C->>API: POST /time-off-requests
+  API->>HCM: getBalance (refresh)
+  HCM-->>API: availableDays
+  API->>TR: runInTransaction
+  TR->>DB: atomic reserve WHERE (available >= days)
+  DB-->>TR: affected = 1
+  TR->>DB: insert PENDING_APPROVAL + ledger entry
+  API-->>C: 201 PENDING_APPROVAL
+
+  C->>API: POST /{id}/approve
+  API->>TR: phase A - PENDING_APPROVAL to APPROVING
+  API->>HCM: fileTimeOff (no DB transaction held)
+  HCM-->>API: receipt (remaining balance)
+  API->>TR: phase C - apply debit, set APPROVED
+  API-->>C: 200 APPROVED
